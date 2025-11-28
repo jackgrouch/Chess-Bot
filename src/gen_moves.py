@@ -223,4 +223,67 @@ def king_moves(pos:tuple,colour:str,board: Board_State):
             if in_bounds(move_to) and (square == "-" or is_white_piece(square)):
                 moves.append((pos,move_to))
     return moves
-    
+def square_attacked(pos:tuple,colour:str,board: Board_State):
+    if colour == WHITE:
+        x_pos,y_pos = pos
+        # check if pawn is attacking square 
+        if in_bounds((x_pos-1,y_pos-1)) and board.get_piece((x_pos-1,y_pos-1)) == 'p':
+            return True
+        elif in_bounds((x_pos+1,y_pos-1)) and board.get_piece((x_pos+1,y_pos-1)) == 'p':
+            return True
+        squares = bishop_moves(pos,colour,board)
+        # check if getting attacked from the diagonal
+        for _,square in squares:
+            attacker = board.get_piece(square)
+            if attacker == "q" or attacker == "b":
+                return True
+        # check if getting attacked from the adjacent square
+        squares = rook_moves(pos,colour,board)
+        for _,square in squares:
+            attacker = board.get_piece(square)
+            if attacker == "q" or attacker == "r":
+                return True
+        squares = Knight_moves(pos,colour,board)
+        # check if your getting attacked by a Knight
+        for _,square in squares:
+            attacker = board.get_piece(square)
+            if attacker == "n":
+                return True
+        squares = king_moves(pos,colour,board)
+        # check if the king is attacking the square
+        for _,square in squares:
+            attacker = board.get_piece(square)
+            if attacker == "k":
+                return True
+    else:
+        x_pos,y_pos = pos
+        # check if pawn is attacking square 
+        if in_bounds((x_pos-1,y_pos+1)) and board.get_piece((x_pos-1,y_pos+1)) == 'P':
+            return True
+        elif in_bounds((x_pos+1,y_pos+1)) and board.get_piece((x_pos+1,y_pos+1)) == 'P':
+            return True
+        # check if getting attacked from the diagonal
+        squares = bishop_moves(pos,colour,board)
+        for _,square in squares:
+            attacker = board.get_piece(square)
+            if attacker == "Q" or attacker == "B":
+                return True
+        squares = rook_moves(pos,colour,board)
+        # check if getting attacked from the adjacent squares
+        for _,square in squares:
+            attacker = board.get_piece(square)
+            if attacker == "Q" or attacker == "R":
+                return True
+        # check if your getting attacked by a Knight
+        squares = Knight_moves(pos,colour,board)
+        for _,square in squares:
+            attacker = board.get_piece(square)
+            if attacker == "N":
+                return True
+        # check if the king is attacking the square
+        squares = king_moves(pos,colour,board)
+        for _,square in squares:
+            attacker = board.get_piece(square)
+            if attacker == "K":
+                return True
+    return False

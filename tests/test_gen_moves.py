@@ -1,7 +1,7 @@
 
 
 from src.Board import Board_State
-from src.gen_moves import pawn_moves,Knight_moves,bishop_moves,rook_moves,king_moves
+from src.gen_moves import pawn_moves,Knight_moves,bishop_moves,rook_moves,king_moves,square_attacked
 
 WHITE = "W"
 BLACK = "B"
@@ -160,7 +160,7 @@ def test_king_moves():
     directions = [(1,0),(0,1),(-1,0),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)]
     start = (4,4)
     white_piece = (3,4)
-    expected = set([(start[0]+dx,start[1]+dy) for dx,dy in directions if (start[0]+dx,start[1]+dy) != white_piece])
+    expected = set([(start,(start[0]+dx,start[1]+dy)) for dx,dy in directions if (start[0]+dx,start[1]+dy) != white_piece])
     board.put_piece(white_piece,"P")
     actual = set(king_moves(start,WHITE,board))
     assert actual == expected
@@ -169,10 +169,94 @@ def test_king_moves():
     directions = [(1,0),(0,1),(-1,0),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)]
     start = (4,4)
     black_piece = (3,4)
-    expected = set([(start[0]+dx,start[1]+dy) for dx,dy in directions if (start[0]+dx,start[1]+dy) != black_piece])
+    expected = set([(start,(start[0]+dx,start[1]+dy)) for dx,dy in directions if (start[0]+dx,start[1]+dy) != black_piece])
     board.put_piece(black_piece,"p")
     actual = set(king_moves(start,BLACK,board))
     assert actual == expected
+def test_square_attacked():
+    # white square 
+    board = Board_State()
+    # empty the board
+    board.empty_board()
+    start = (3,3)
+    pawn_attacker = (2,2)
+    board.put_piece(pawn_attacker,"p")
+    assert square_attacked(start,WHITE,board) == True
+    board.erase_position(pawn_attacker)
+    
+    bishop_attacker = (7,7)
+    board.put_piece(bishop_attacker,"b")
+    assert square_attacked(start,WHITE,board) ==  True
+    board.erase_position(bishop_attacker)
+    
+    queen_attacker = (6,0)
+    board.put_piece(queen_attacker,"q")
+    assert square_attacked(start,WHITE,board) == True
+    board.erase_position(queen_attacker)
+    
+    queen_attacker = (3,7)
+    board.put_piece(queen_attacker,"q")
+    assert square_attacked(start,WHITE,board) == True
+    board.erase_position(queen_attacker)
+    
+    rook_attacker = (7,3)
+    board.put_piece(rook_attacker,"r")
+    assert square_attacked(start,WHITE,board) == True
+    board.erase_position(rook_attacker)
+    
+    king_attacker = (4,4)
+    board.put_piece(king_attacker,"k")
+    assert square_attacked(start,WHITE,board) == True
+    board.erase_position(king_attacker)
+    
+    knight_attacker = (2,1)
+    board.put_piece(knight_attacker,"n")
+    assert square_attacked(start,WHITE,board) == True
+    board.erase_position(king_attacker)
+    
+    
+    
+    
+    
+    board = Board_State()
+    # empty the board
+    board.empty_board()
+    start = (3,3)
+    pawn_attacker = (4,4)
+    board.put_piece(pawn_attacker,"P")
+    assert square_attacked(start,BLACK,board) == True
+    board.erase_position(pawn_attacker)
+    
+    bishop_attacker = (7,7)
+    board.put_piece(bishop_attacker,"B")
+    assert square_attacked(start,BLACK,board) ==  True
+    board.erase_position(bishop_attacker)
+    
+    queen_attacker = (6,0)
+    board.put_piece(queen_attacker,"Q")
+    assert square_attacked(start,BLACK,board) == True
+    board.erase_position(queen_attacker)
+    
+    queen_attacker = (3,7)
+    board.put_piece(queen_attacker,"Q")
+    assert square_attacked(start,BLACK,board) == True
+    board.erase_position(queen_attacker)
+    
+    rook_attacker = (7,3)
+    board.put_piece(rook_attacker,"R")
+    assert square_attacked(start,BLACK,board) == True
+    board.erase_position(rook_attacker)
+    
+    king_attacker = (4,4)
+    board.put_piece(king_attacker,"K")
+    assert square_attacked(start,BLACK,board) == True
+    board.erase_position(king_attacker)
+    
+    knight_attacker = (2,1)
+    board.put_piece(knight_attacker,"N")
+    assert square_attacked(start,BLACK,board) == True
+    board.erase_position(king_attacker)
+    
     
     
     
@@ -206,3 +290,5 @@ if __name__ == "__main__":
     test_knight_moves()
     test_rook_moves()
     test_bishop_moves()
+    test_king_moves()
+    test_square_attacked()
