@@ -86,3 +86,141 @@ def Knight_moves(pos:tuple,colour:str,board: Board_State):
                 moves.append((pos,move_to))
         return moves
         
+def bishop_moves(pos:tuple,colour:str,board: Board_State):
+    x_pos,y_pos = pos
+    directions = [(1,1),(1,-1),(-1,1),(-1,-1)]
+    moves = []
+    if colour == WHITE:
+        # iterate through the magnitude and direction
+        for alpha in range(1,8):
+            # check if all directions are exhausted
+            if len(directions) == 0:
+                break
+            next_directions = []
+            for x_delta,y_delta in directions:
+                # compute next position
+                move_to = (x_pos + alpha*x_delta,y_pos + alpha*y_delta)
+                if in_bounds(move_to):
+                    square = board.get_piece(move_to)
+                    # if empty square then you can move to it
+                    if square == "-":
+                        moves.append((pos,move_to))
+                        next_directions.append((x_delta,y_delta))
+                    # if black piece you can move to it but cant move beyond that
+                    # piece
+                    elif is_black_piece(square):
+                        moves.append((pos,move_to))
+                    # otherwise its a white piece which means you cant move to
+                    # that square
+                    else:
+                        pass
+            directions = next_directions
+    else: 
+        # iterate through the magnitude and direction
+        for alpha in range(1,8):
+            # check if all directions are exhausted
+            if len(directions) == 0:
+                break
+            next_directions = []
+            for x_delta,y_delta in directions:
+                # compute next position
+                move_to = (x_pos + alpha*x_delta,y_pos + alpha*y_delta)
+                if in_bounds(move_to):
+                    square = board.get_piece(move_to)
+                    # if empty square then you can move to it
+                    if square == "-":
+                        moves.append((pos,move_to))
+                        next_directions.append((x_delta,y_delta))
+                    # if its a white piece you can move to it but cant move beyond that
+                    # piece
+                    elif is_white_piece(square):
+                        moves.append((pos,move_to))
+                    # otherwise its a black piece which means you cant move to
+                    # that square
+                    else:
+                        pass
+            directions = next_directions
+    return moves
+            
+def rook_moves(pos:tuple,colour:str,board: Board_State):
+    x_pos,y_pos = pos
+    directions = [(1,0),(0,1),(-1,0),(0,-1)]
+    moves = []
+    if colour == WHITE:
+        # iterate through the magnitude and direction
+        for alpha in range(1,8):
+            # check if all directions are exhausted
+            if len(directions) == 0:
+                break
+            next_directions = []
+            for x_delta,y_delta in directions:
+                # compute next position
+                move_to = (x_pos + alpha*x_delta,y_pos + alpha*y_delta)
+                if in_bounds(move_to):
+                    square = board.get_piece(move_to)
+                    # if empty square then you can move to it
+                    if square == "-":
+                        moves.append((pos,move_to))
+                        next_directions.append((x_delta,y_delta))
+                    # if black piece you can move to it but cant move beyond that
+                    # piece
+                    elif is_black_piece(square):
+                        moves.append((pos,move_to))
+                    # otherwise its a white piece which means you cant move to
+                    # that square
+                    else:
+                        pass
+            directions = next_directions
+    else: 
+        # iterate through the magnitude and direction
+        for alpha in range(1,8):
+            # check if all directions are exhausted
+            if len(directions) == 0:
+                break
+            next_directions = []
+            for x_delta,y_delta in directions:
+                # compute next position
+                move_to = (x_pos + alpha*x_delta,y_pos + alpha*y_delta)
+                if in_bounds(move_to):
+                    square = board.get_piece(move_to)
+                    # if empty square then you can move to it
+                    if square == "-":
+                        moves.append((pos,move_to))
+                        next_directions.append((x_delta,y_delta))
+                    # if its a white piece you can move to it but cant move beyond that
+                    # piece
+                    elif is_white_piece(square):
+                        moves.append((pos,move_to))
+                    # otherwise its a black piece which means you cant move to
+                    # that square
+                    else:
+                        pass
+            directions = next_directions
+    return moves
+
+def queen_moves(pos: tuple,colour:str,board: Board_State):
+    """ generate all the moves a queen can make which is actually
+    just the same moves rook + bishop can make"""
+    return rook_moves(pos,colour,board)+bishop_moves(pos,colour,board)
+
+def king_moves(pos:tuple,colour:str,board: Board_State):
+    """ all the positions a king can move to"""
+    x_pos,y_pos = pos
+    directions = [(1,0),(0,1),(-1,0),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)]
+    moves = []
+    if colour == WHITE:
+        # iterate through all directions if empty square or square contains enemy you can move
+        for x_delta,y_delta in directions:
+            move_to = (x_pos+x_delta,y_pos+y_delta)
+            square = board.get_piece(move_to)
+            if in_bounds(move_to) and (square == "-" or is_black_piece(square)):
+                moves.append((pos,move_to))
+    else:
+        # iterate through all directions if empty square or square contains enemy you can move
+        for x_delta,y_delta in directions:
+            move_to = (x_pos+x_delta,y_pos+y_delta)
+            square = board.get_piece(move_to)
+            if in_bounds(move_to) and (square == "-" or is_white_piece(square)):
+                moves.append((pos,move_to))
+    return moves
+    

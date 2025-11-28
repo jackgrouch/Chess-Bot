@@ -1,7 +1,7 @@
 
 
 from src.Board import Board_State
-from src.gen_moves import pawn_moves,Knight_moves
+from src.gen_moves import pawn_moves,Knight_moves,bishop_moves,rook_moves,king_moves
 
 WHITE = "W"
 BLACK = "B"
@@ -113,6 +113,75 @@ def test_knight_moves():
     expected = set([(start,x) for x in expected])
     moves = set(Knight_moves(start,BLACK,board))
     assert moves == expected
+def test_rook_moves():
+    # white rook
+    board = Board_State()
+    start = (4,4)
+    expected = []
+    for x in range(0,8):
+        if x != 4:
+            expected.append((start,(x,4)))
+    for y in range(1,6):
+        if y != 4:
+            expected.append((start,(4,y)))
+    expected = set(expected)
+    moves = set(rook_moves(start,WHITE,board))
+    assert moves == expected
+    # black rook
+    board = Board_State()
+    start = (2,4)
+    expected = []
+    for x in range(0,8):
+        if x != 2:
+            expected.append((start,(x,4)))
+    for y in range(2,7):
+        if y != 4:
+            expected.append((start,(2,y)))
+    expected = set(expected)
+    moves = set(rook_moves(start,BLACK,board))
+    assert moves == expected
+def test_bishop_moves():
+    # white moves
+    board = Board_State()
+    start = (0,3)
+    expected = [(1,2),(2,1),(1,4),(2,5)]
+    expected = set([(start,x) for x in expected])
+    actual = set(bishop_moves(start,WHITE,board))
+    assert expected == actual
+    # black moves 
+    board = Board_State()
+    start = (0,3)
+    expected = [(1,2),(1,4),(2,5),(3,6)]
+    expected = set([(start,x) for x in expected])
+    actual = set(bishop_moves(start,BLACK,board))
+    assert expected == actual
+def test_king_moves(): 
+    board = Board_State()
+    directions = [(1,0),(0,1),(-1,0),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)]
+    start = (4,4)
+    white_piece = (3,4)
+    expected = set([(start[0]+dx,start[1]+dy) for dx,dy in directions if (start[0]+dx,start[1]+dy) != white_piece])
+    board.put_piece(white_piece,"P")
+    actual = set(king_moves(start,WHITE,board))
+    assert actual == expected
+    
+    board = Board_State()
+    directions = [(1,0),(0,1),(-1,0),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1)]
+    start = (4,4)
+    black_piece = (3,4)
+    expected = set([(start[0]+dx,start[1]+dy) for dx,dy in directions if (start[0]+dx,start[1]+dy) != black_piece])
+    board.put_piece(black_piece,"p")
+    actual = set(king_moves(start,BLACK,board))
+    assert actual == expected
+    
+    
+    
+    
+
+    
+    
+    
+    
     
     
     
@@ -135,3 +204,5 @@ def test_knight_moves():
 if __name__ == "__main__":
     test_pawn_moves()
     test_knight_moves()
+    test_rook_moves()
+    test_bishop_moves()
