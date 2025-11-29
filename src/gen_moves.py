@@ -42,6 +42,7 @@ def pawn_moves(pos:tuple,colour:str,board:Board_State):
         # the diagonal take to the right 
         if in_bounds((x_pos+1,y_pos-1)) and is_black_piece(board.get_piece((x_pos+1,y_pos-1))):
             moves.append((pos,(x_pos+1,y_pos-1)))
+        
     else:
         # the 2 move up rule
         if (y_pos == 1 and board.get_piece((x_pos,y_pos+2)) == "-" \
@@ -223,6 +224,7 @@ def king_moves(pos:tuple,colour:str,board: Board_State):
             if in_bounds(move_to) and (square == "-" or is_white_piece(square)):
                 moves.append((pos,move_to))
     return moves
+
 def square_attacked(pos:tuple,colour:str,board: Board_State):
     if colour == WHITE:
         x_pos,y_pos = pos
@@ -287,3 +289,67 @@ def square_attacked(pos:tuple,colour:str,board: Board_State):
             if attacker == "K":
                 return True
     return False
+def castle_queen_side(colour:str,board: Board_State):
+    """return True if we can castle queen side """
+    if colour == WHITE:
+        # you cant be in check you can not have moved your king you can not have moved your left rook
+        if board.white_checked or board.white_king_moved or board.left_white_rook_moved:
+            return False
+        
+        squares = [(2,7),(3,7)]
+        for square in squares:
+            # the squares that the king moves through can not be under attack
+            if square_attacked(square,WHITE,board):
+                return False
+        squares = [(1,7),(2,7),(3,7)]
+        for square in squares:
+            # there must be only empty squares between king and rook
+            if square != "-":
+                return False
+        return True
+    else:
+        # you cant be in check you can not have moved your king you can not have moved your left rook
+        if board.black_checked or board.black_king_moved or board.left_black_rook_moved:
+            return False
+        squares = squares = [(2,0),(3,0)]
+        for square in squares:
+            # the squares that the king moves through can not be under attack
+            if square_attacked(square,BLACK,board):
+                return False
+        squares = [(1,0),(2,0),(3,0)]
+        for square in squares:
+            # there must be only empty squares between king and rook
+            if square != "-":
+                return False
+        return True
+    
+def castle_king_side(colour:str,board: Board_State):
+    """return True if we can castle queen side """
+    if colour == WHITE:
+        # you cant be in check you can not have moved your king you can not have moved your left rook
+        if board.white_checked or board.white_king_moved or board.right_white_rook_moved:
+            return False
+        squares = [(5,7),(6,7)]
+        for square in squares:
+            # the squares that the king moves through can not be under attack
+            if square_attacked(square,WHITE,board) or square != "-":
+                return False
+        return True
+    else:
+        # you cant be in check you can not have moved your king you can not have moved your left rook
+        if board.black_checked or board.black_king_moved or board.right_black_rook_moved:
+            return False
+        squares = [(5,0),(6,0)]
+        for square in squares:
+            # the squares that the king moves through can not be under attack
+            if square_attacked(square,BLACK,board) or square != "-":
+                return False
+        return True
+
+def en_passant(colour:str,Board:Board_State):
+    """ check if you can make an en_passant move
+    """
+    if colour == WHITE:
+        
+        
+

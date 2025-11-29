@@ -1,7 +1,7 @@
 
 
 from src.Board import Board_State
-from src.gen_moves import pawn_moves,Knight_moves,bishop_moves,rook_moves,king_moves,square_attacked
+from src.gen_moves import pawn_moves,Knight_moves,bishop_moves,rook_moves,king_moves,square_attacked,castle_king_side,castle_queen_side
 
 WHITE = "W"
 BLACK = "B"
@@ -256,6 +256,129 @@ def test_square_attacked():
     board.put_piece(knight_attacker,"N")
     assert square_attacked(start,BLACK,board) == True
     board.erase_position(king_attacker)
+def test_castle_queen_side():
+    # white checks 
+    board = Board_State()
+    board.empty_board()
+    # in check
+    board.white_checked = True
+    assert castle_queen_side(WHITE,board) == False
+    board.white_checked = False
+    # moved king 
+    board.white_king_moved = True
+    assert castle_queen_side(WHITE,board) == False
+    board.white_king_moved = False
+    # moved rook
+    board.left_white_rook_moved = True
+    assert castle_queen_side(WHITE,board) == False
+    board.left_white_rook_moved = False
+    
+    squares = [("Q",(1,7)),['b',(2,7)],('N',(3,7))]
+    # piece blocking square 
+    for piece, square in squares:
+        board.put_piece(square,piece)
+        assert castle_queen_side(WHITE,board) == False
+        board.erase_position(square)
+    squares = [("h",(0,6)),("r",(3,1))] 
+    # piece attacking square 
+    for piece, square in squares:
+        board.put_piece(square,piece)
+        assert castle_queen_side(WHITE,board) == False
+        board.erase_position(square)
+        
+        
+    # black checks 
+    board = Board_State()
+    board.empty_board()
+    # in check
+    board.black_checked = True
+    assert castle_queen_side(BLACK,board) == False
+    board.black_checked = False
+    # moved king 
+    board.black_king_moved = True
+    assert castle_queen_side(BLACK,board) == False
+    board.black_king_moved = False
+    # moved rook
+    board.left_black_rook_moved = True
+    assert castle_queen_side(BLACK,board) == False
+    board.left_black_rook_moved = False
+    
+    squares = [("q",(1,0)),['B',(2,0)],('n',(3,0))]
+    # piece blocking square 
+    for piece, square in squares:
+        board.put_piece(square,piece)
+        assert castle_queen_side(BLACK,board) == False
+        board.erase_position(square)
+        
+    squares = [("H",(0,2)),("R",(3,6))] 
+    # piece attacking square 
+    for piece, square in squares:
+        board.put_piece(square,piece)
+        assert castle_queen_side(BLACK,board) == False
+        board.erase_position(square)
+        
+def test_castle_king_side():
+    # white checks 
+    board = Board_State()
+    board.empty_board()
+    # in check
+    board.white_checked = True
+    assert castle_king_side(WHITE,board) == False
+    board.white_checked = False
+    # moved king 
+    board.white_king_moved = True
+    assert castle_king_side(WHITE,board) == False
+    board.white_king_moved = False
+    # moved rook
+    board.right_white_rook_moved = True
+    assert castle_king_side(WHITE,board) == False
+    board.right_white_rook_moved = False
+    
+    squares = [("Q",(5,7)),['b',(6,7)]]
+    # piece blocking square 
+    for piece, square in squares:
+        board.put_piece(square,piece)
+        assert castle_king_side(WHITE,board) == False
+        board.erase_position(square)
+    squares = [("q",(2,4)),("r",(6,1))]
+    for piece, square in squares:
+        board.put_piece(square,piece)
+        assert castle_king_side(WHITE,board) == False
+        board.erase_position(square)
+        
+    # black checks 
+    board = Board_State()
+    board.empty_board()
+    # in check
+    board.black_checked = True
+    assert castle_king_side(BLACK,board) == False
+    board.black_checked = False
+    # moved king 
+    board.black_king_moved = True
+    assert castle_king_side(BLACK,board) == False
+    board.black_king_moved = False
+    # moved rook
+    board.right_black_rook_moved = True
+    assert castle_king_side(BLACK,board) == False
+    board.right_black_rook_moved = False
+    
+    squares = [("q",(5,0)),['B',(6,0)]]
+    # piece blocking square 
+    for piece, square in squares:
+        board.put_piece(square,piece)
+        assert castle_king_side(BLACK,board) == False
+        board.erase_position(square)
+    squares = [("R",(5,6)),("B",(0,6))]
+    # square attacked
+    for piece, square in squares:
+        board.put_piece(square,piece)
+        assert castle_king_side(BLACK,board) == False
+        board.erase_position(square)
+    
+    
+    
+    
+    
     
     
     
