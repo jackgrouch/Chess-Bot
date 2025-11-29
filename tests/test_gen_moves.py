@@ -1,7 +1,7 @@
 
 
 from src.Board import Board_State
-from src.gen_moves import pawn_moves,Knight_moves,bishop_moves,rook_moves,king_moves,square_attacked,castle_king_side,castle_queen_side
+from src.gen_moves import *
 
 WHITE = "W"
 BLACK = "B"
@@ -374,40 +374,53 @@ def test_castle_king_side():
         board.put_piece(square,piece)
         assert castle_king_side(BLACK,board) == False
         board.erase_position(square)
+def test_en_passant():
+    """ tests wether en_passant functionality behaves correctly"""
+    board =  Board_State()
+    # white tests
+    exposed = (1,3)
+    board.put_piece(exposed,"p")
+    board.erase_position((1,1))
+    board.put_piece((0,3),"P")
+    board.put_piece((2,3),"P")
+    assert en_passant(WHITE,board) == []
+    board.en_passant_black = exposed
+    assert set(en_passant(WHITE,board)) == set([((0,3),(1,2)),((2,3),(1,2))])
+    board.en_passant_black = None
     
+    board =  Board_State()
+    # black tests
+    exposed = (1,4)
+    board.put_piece(exposed,"P")
+    board.erase_position((1,6))
+    board.put_piece((0,4),"p")
+    board.put_piece((2,4),"p")
+    assert en_passant(BLACK,board) == []
+    board.en_passant_white = exposed
+    assert set(en_passant(BLACK,board)) == set([((0,4),(1,5)),((2,4),(1,5))])
+    board.en_passant_white = None
+def test_promotion():
+    # white tests
+    board = Board_State()
+    board.empty_board()
+    board.put_piece((1,1),"P")
+    board.put_piece((6,1),"P")
+    actual = promotion(WHITE,board)
+    expected = [((1,1),(1,0),x) for x in ['R','N','B','Q']] + [((6,1),(6,0),x) for x in ['R','N','B','Q']]
+    assert actual == expected
     
-    
-    
-    
-    
-    
+    # black tests
+    board = Board_State()
+    board.empty_board()
+    board.put_piece((1,6),"p")
+    board.put_piece((6,6),"p")
+    actual = promotion(BLACK,board)
+    expected = [((1,6),(1,7),x) for x in ['r','n','b','q']] + [((6,6),(6,7),x) for x in ['r','n','b','q']]
+    assert actual == expected
     
     
     
 
-    
-    
-    
-    
-    
-    
-    
-    
-
-    
-    
-    
-    
-    
-
-    
-    
-    
-    
-    
-    
-    
-    
 if __name__ == "__main__":
     test_pawn_moves()
     test_knight_moves()
@@ -415,3 +428,7 @@ if __name__ == "__main__":
     test_bishop_moves()
     test_king_moves()
     test_square_attacked()
+    test_castle_king_side()
+    test_castle_queen_side()
+    test_en_passant()
+    test_promotion()

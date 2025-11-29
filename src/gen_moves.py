@@ -67,24 +67,26 @@ def Knight_moves(pos:tuple,colour:str,board: Board_State):
         pos_x,pos_y = pos
         # iterate through all the L shapes a knight can make
         for delta_x,delta_y in [(1,2),(1,-2),(2,1),(2,-1),(-1,2),(-1,-2),(-2,1),(-2,-1)]:
-            # get move to position and square
+            # get move to position and square and check if move_to is inbounds
             move_to = (pos_x+delta_x,pos_y+delta_y)
-            square = board.get_piece(move_to) 
-            # check if square is inbounds and empty or has an enemy at that position
-            if in_bounds(move_to) and (square == "-" or is_black_piece(square)):
-                moves.append((pos,move_to))
+            if in_bounds(move_to):
+                square = board.get_piece(move_to) 
+                # check if square is empty or has an enemy at that position
+                if (square == "-" or is_black_piece(square)):
+                    moves.append((pos,move_to))
         return moves
     # if black knight
     else:
         pos_x,pos_y = pos
         # iterate through all the L shapes a knight can make
         for delta_x,delta_y in [(1,2),(1,-2),(2,1),(2,-1),(-1,2),(-1,-2),(-2,1),(-2,-1)]:
-            # get move to position and square
+            # get move to position and square check inbounds
             move_to = (pos_x+delta_x,pos_y+delta_y)
-            square = board.get_piece(move_to) 
-            # check if square is inbounds and empty or has an enemy at that position
-            if in_bounds(move_to) and (square == "-" or is_white_piece(square)):
-                moves.append((pos,move_to))
+            if in_bounds(move_to):
+                square = board.get_piece(move_to) 
+                # empty or has an enemy at that position
+                if (square == "-" or is_white_piece(square)):
+                    moves.append((pos,move_to))
         return moves
         
 def bishop_moves(pos:tuple,colour:str,board: Board_State):
@@ -213,16 +215,18 @@ def king_moves(pos:tuple,colour:str,board: Board_State):
         # iterate through all directions if empty square or square contains enemy you can move
         for x_delta,y_delta in directions:
             move_to = (x_pos+x_delta,y_pos+y_delta)
-            square = board.get_piece(move_to)
-            if in_bounds(move_to) and (square == "-" or is_black_piece(square)):
-                moves.append((pos,move_to))
+            if in_bounds(move_to):
+                square = board.get_piece(move_to)
+                if (square == "-" or is_black_piece(square)):
+                    moves.append((pos,move_to))
     else:
         # iterate through all directions if empty square or square contains enemy you can move
         for x_delta,y_delta in directions:
             move_to = (x_pos+x_delta,y_pos+y_delta)
-            square = board.get_piece(move_to)
-            if in_bounds(move_to) and (square == "-" or is_white_piece(square)):
-                moves.append((pos,move_to))
+            if in_bounds(move_to):
+                square = board.get_piece(move_to)
+                if (square == "-" or is_white_piece(square)):
+                    moves.append((pos,move_to))
     return moves
 
 def square_attacked(pos:tuple,colour:str,board: Board_State):
@@ -347,9 +351,54 @@ def castle_king_side(colour:str,board: Board_State):
         return True
 
 def en_passant(colour:str,Board:Board_State):
-    """ check if you can make an en_passant move
+    """ check if you can make an en_passant move on an
+    en_passant exposed piece
     """
+    moves = []
     if colour == WHITE:
-        
-        
+        if Board.en_passant_black is None:
+            return moves
+        else:
+            pos_x,pos_y = Board.en_passant_black
+            # check the left side of the en_passant exposed black pawn 
+            # if it has a white pawn then that white pawn can go make the kill.
+            if in_bounds((pos_x-1,pos_y)) and Board.get_piece((pos_x-1,pos_y)) == "P":
+                moves.append(((pos_x-1,pos_y),(pos_x,pos_y-1)))
+            # same logic here but for right side
+            if in_bounds((pos_x+1,pos_y)) and Board.get_piece((pos_x+1,pos_y)) == "P":
+                moves.append(((pos_x+1,pos_y),(pos_x,pos_y-1)))
+    else:
+        if Board.en_passant_white is None:
+            return moves
+        else:
+            pos_x,pos_y = Board.en_passant_white
+            
+            # check the left side of the en_passant exposed white pawn 
+            # if it has a black pawn then that black pawn can go make the kill.
+            if in_bounds((pos_x-1,pos_y)) and Board.get_piece((pos_x-1,pos_y)) == "p":
+                moves.append(((pos_x-1,pos_y),(pos_x,pos_y+1)))
+            # same logic here but for right side
+            if in_bounds((pos_x+1,pos_y)) and Board.get_piece((pos_x+1,pos_y)) == "p":
+                moves.append(((pos_x+1,pos_y),(pos_x,pos_y+1)))
+    return moves
 
+def promotion(colour:str,Board: Board_State):
+    """generate all the promotion moves that can be made"""
+    moves = []
+    if colour == WHITE:
+        y_pos = 1
+        for x_pos in range(0,8):
+            if Board.get_piece((x_pos,y_pos)) == "P":
+                moves.append(((x_pos,y_pos),(x_pos,y_pos-1),"R"))
+                moves.append(((x_pos,y_pos),(x_pos,y_pos-1),"N"))
+                moves.append(((x_pos,y_pos),(x_pos,y_pos-1),"B"))
+                moves.append(((x_pos,y_pos),(x_pos,y_pos-1),"Q"))
+    else:
+        y_pos = 6
+        for x_pos in range(0,8):
+            if Board.get_piece((x_pos,y_pos)) == "p":
+                moves.append(((x_pos,y_pos),(x_pos,y_pos+1),"r"))
+                moves.append(((x_pos,y_pos),(x_pos,y_pos+1),"n"))
+                moves.append(((x_pos,y_pos),(x_pos,y_pos+1),"b"))
+                moves.append(((x_pos,y_pos),(x_pos,y_pos+1),"q"))
+    return moves
