@@ -2,6 +2,7 @@
 
 from src.Board import Board_State
 from src.gen_moves import *
+from src.Constants import *
 
 WHITE = "W"
 BLACK = "B"
@@ -48,6 +49,15 @@ def test_pawn_moves():
     expected = []
     moves = pawn_moves(start,WHITE,board)
     assert moves == expected
+    
+    # test not promotion
+    board = Board_State()
+    board.empty_board()
+    start = (0,1)
+    board.put_piece(start,"P")
+    assert pawn_moves(start,WHITE,board) == []
+    
+    
     # test black moves
     # can kill can move 1 and two forward
     board = Board_State()
@@ -89,6 +99,15 @@ def test_pawn_moves():
     moves = pawn_moves(start,BLACK,board)
     expected = []
     assert moves ==  expected
+    
+    # test not promotion
+    board = Board_State()
+    board.empty_board()
+    start = (0,6)
+    board.put_piece(start,"p")
+    assert pawn_moves(start,BLACK,board) == []
+    
+    
 def test_knight_moves():
     "Only 1 test here it pretty much covers all the cases"
     # test white moves
@@ -404,24 +423,38 @@ def test_promotion():
     board = Board_State()
     board.empty_board()
     board.put_piece((1,1),"P")
+    board.put_piece((0,0),"r")
+    
     board.put_piece((6,1),"P")
+    board.put_piece((6,0),"Q")
+    board.put_piece((5,0),"n")
     actual = promotion(WHITE,board)
-    expected = [((1,1),(1,0),x) for x in ['R','N','B','Q']] + [((6,1),(6,0),x) for x in ['R','N','B','Q']]
-    assert actual == expected
+    expected = [((1,1),(1,0),x) for x in ['R','N','B','Q']] + [((6,1),(5,0),x) for x in ['R','N','B','Q']] \
+        + [((1,1),(0,0),x) for x in ['R','N','B','Q']]
+    assert set(actual) == set(expected)
     
     # black tests
     board = Board_State()
     board.empty_board()
     board.put_piece((1,6),"p")
+    board.put_piece((0,7),"K")
+    board.put_piece((2,7),"Q")
+    
+    
     board.put_piece((6,6),"p")
+    board.put_piece((6,7),"r")
+    board.put_piece((7,7),"R")
+
     actual = promotion(BLACK,board)
-    expected = [((1,6),(1,7),x) for x in ['r','n','b','q']] + [((6,6),(6,7),x) for x in ['r','n','b','q']]
-    assert actual == expected
+    expected = [((1,6),(1,7),x) for x in ['r','n','b','q']] + [((6,6),(7,7),x) for x in ['r','n','b','q']] \
+            + [((1,6),(0,7),x) for x in ['r','n','b','q']] + [((1,6),(2,7),x) for x in ['r','n','b','q']]
+    assert set(actual) == set(expected)
     
     
     
 
 if __name__ == "__main__":
+    # run all tests 
     test_pawn_moves()
     test_knight_moves()
     test_rook_moves()

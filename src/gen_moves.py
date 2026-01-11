@@ -1,6 +1,5 @@
 from src.Board import Board_State
-WHITE = "W"
-BLACK = "B"
+from Constants import *
 
 # helper functions
 def is_white_piece(piece):
@@ -28,7 +27,8 @@ def pawn_moves(pos:tuple,colour:str,board:Board_State):
     moves = []
     x_pos,y_pos = pos
     # white pawn
-    if colour == WHITE:
+    
+    if colour == WHITE and y_pos != 1:
         # the 2 move up rule 
         if (y_pos == 6 and board.get_piece((x_pos,y_pos-2)) == "-" \
             and board.get_piece((x_pos,y_pos-1)) == "-"):
@@ -38,12 +38,13 @@ def pawn_moves(pos:tuple,colour:str,board:Board_State):
             moves.append((pos,(x_pos,y_pos-1)))
         # the diagonal take to the left
         if in_bounds((x_pos-1,y_pos-1)) and is_black_piece(board.get_piece((x_pos-1,y_pos-1))):
+            
             moves.append((pos,(x_pos-1,y_pos-1)))
         # the diagonal take to the right 
         if in_bounds((x_pos+1,y_pos-1)) and is_black_piece(board.get_piece((x_pos+1,y_pos-1))):
             moves.append((pos,(x_pos+1,y_pos-1)))
         
-    else:
+    elif colour == BLACK and y_pos != 6:
         # the 2 move up rule
         if (y_pos == 1 and board.get_piece((x_pos,y_pos+2)) == "-" \
             and board.get_piece((x_pos,y_pos+1))) == "-":
@@ -389,16 +390,51 @@ def promotion(colour:str,Board: Board_State):
         y_pos = 1
         for x_pos in range(0,8):
             if Board.get_piece((x_pos,y_pos)) == "P":
-                moves.append(((x_pos,y_pos),(x_pos,y_pos-1),"R"))
-                moves.append(((x_pos,y_pos),(x_pos,y_pos-1),"N"))
-                moves.append(((x_pos,y_pos),(x_pos,y_pos-1),"B"))
-                moves.append(((x_pos,y_pos),(x_pos,y_pos-1),"Q"))
+                if Board.get_piece((x_pos,y_pos-1)) == "-": 
+                    moves.append(((x_pos,y_pos),(x_pos,y_pos-1),"R"))
+                    moves.append(((x_pos,y_pos),(x_pos,y_pos-1),"N"))
+                    moves.append(((x_pos,y_pos),(x_pos,y_pos-1),"B"))
+                    moves.append(((x_pos,y_pos),(x_pos,y_pos-1),"Q"))
+                if in_bounds((x_pos-1,y_pos-1)) and is_black_piece(Board.get_piece((x_pos-1,y_pos-1))):
+                    moves.append(((x_pos,y_pos),(x_pos-1,y_pos-1),"R"))
+                    moves.append(((x_pos,y_pos),(x_pos-1,y_pos-1),"N"))
+                    moves.append(((x_pos,y_pos),(x_pos-1,y_pos-1),"B"))
+                    moves.append(((x_pos,y_pos),(x_pos-1,y_pos-1),"Q"))
+                if in_bounds((x_pos+1,y_pos-1)) and is_black_piece(Board.get_piece((x_pos+1,y_pos-1))):
+                    moves.append(((x_pos,y_pos),(x_pos+1,y_pos-1),"R"))
+                    moves.append(((x_pos,y_pos),(x_pos+1,y_pos-1),"N"))
+                    moves.append(((x_pos,y_pos),(x_pos+1,y_pos-1),"B"))
+                    moves.append(((x_pos,y_pos),(x_pos+1,y_pos-1),"Q"))
     else:
         y_pos = 6
         for x_pos in range(0,8):
             if Board.get_piece((x_pos,y_pos)) == "p":
-                moves.append(((x_pos,y_pos),(x_pos,y_pos+1),"r"))
-                moves.append(((x_pos,y_pos),(x_pos,y_pos+1),"n"))
-                moves.append(((x_pos,y_pos),(x_pos,y_pos+1),"b"))
-                moves.append(((x_pos,y_pos),(x_pos,y_pos+1),"q"))
-    return moves
+                if Board.get_piece((x_pos,y_pos+1)) == "-":
+                    moves.append(((x_pos,y_pos),(x_pos,y_pos+1),"r"))
+                    moves.append(((x_pos,y_pos),(x_pos,y_pos+1),"n"))
+                    moves.append(((x_pos,y_pos),(x_pos,y_pos+1),"b"))
+                    moves.append(((x_pos,y_pos),(x_pos,y_pos+1),"q"))
+                if in_bounds((x_pos-1,y_pos+1)) and is_white_piece(Board.get_piece((x_pos-1,y_pos+1))):
+                    moves.append(((x_pos,y_pos),(x_pos-1,y_pos+1),"r"))
+                    moves.append(((x_pos,y_pos),(x_pos-1,y_pos+1),"n"))
+                    moves.append(((x_pos,y_pos),(x_pos-1,y_pos+1),"b"))
+                    moves.append(((x_pos,y_pos),(x_pos-1,y_pos+1),"q"))
+                if in_bounds((x_pos+1,y_pos+1)) and is_white_piece(Board.get_piece((x_pos+1,y_pos+1))):
+                    moves.append(((x_pos,y_pos),(x_pos+1,y_pos+1),"r"))
+                    moves.append(((x_pos,y_pos),(x_pos+1,y_pos+1),"n"))
+                    moves.append(((x_pos,y_pos),(x_pos+1,y_pos+1),"b"))
+                    moves.append(((x_pos,y_pos),(x_pos+1,y_pos+1),"q"))
+    return moves 
+
+
+def king_attacked(self,colour,Board: Board_State):
+    if colour == WHITE:
+        for x_pos in range(0,8):
+            for y_pos in range(0,8):
+                if Board.get_piece((x_pos,y_pos)) == W_KING:
+                    return square_attacked(x_pos,y_pos)
+    elif colour == BLACK:
+        for x_pos in range(0,8):
+            for y_pos in range(0,8):
+                if Board.get_piece((x_pos,y_pos)) == B_KING:
+                    return square_attacked(x_pos,y_pos)
