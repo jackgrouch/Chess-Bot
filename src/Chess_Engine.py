@@ -1,6 +1,6 @@
-from gen_moves import *
-from Board import Board_State
-from Constants import *
+from .gen_moves import *
+from .Board import Board_State
+from .Constants import *
 
 class Chess_Engine():
     def __init__(self):
@@ -35,6 +35,7 @@ class Chess_Engine():
                             board.erase_position(move[0])
                             # check king safety
                             if not king_attacked(WHITE,board):
+                                
                                 regular_moves.append(move)
                             # unapply 
                             board.put_piece(move[0],piece)
@@ -77,6 +78,7 @@ class Chess_Engine():
     
     
         if board.turn == BLACK:
+            
             # regular moves
             for x_pos in range(0,8):
                 for y_pos in range(0,8):

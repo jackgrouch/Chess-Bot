@@ -1,5 +1,5 @@
-from Constants import *
-from gen_moves import *
+from .Constants import *
+
 
 class Board_State():
     """A class that holds the chess board state """
@@ -13,12 +13,8 @@ class Board_State():
                     ['P','P','P','P','P','P','P','P'],
                     ['R','N','B','Q','K','B','N','R']]
         
-        
-        self.seen_states = {self.__hash__(),}
-        self.last_kill = 0
-        
-        
         self.turn = WHITE
+        self.last_kill = 0
         self.white_king_moved = False
         self.black_king_moved = False
         self.left_white_rook_moved = False
@@ -31,6 +27,8 @@ class Board_State():
         
         self.en_passant_white = None
         self.en_passant_black = None
+        
+        self.seen_states = {self.__hash__(),}
         
     def get_piece(self,pos:tuple):
         return self.board[pos[1]][pos[0]]
@@ -57,5 +55,6 @@ class Board_State():
         En_Passant_Black = self.en_passant_black if self.en_passant_black is not None else 0
         En_Passant_White = self.en_passant_white if self.en_passant_white is not None else 0
         Board = ''.join(x for row in self.board for x in row)
-        return hash(Turn,W_Castle_Left,W_Castle_Right,B_Castle_Left,B_Castle_Right,En_Passant_Black,En_Passant_White,Board)
+        return hash((Turn,W_Castle_Left,W_Castle_Right,B_Castle_Left,B_Castle_Right,
+                    En_Passant_Black,En_Passant_White,Board))
     

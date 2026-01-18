@@ -1,6 +1,5 @@
-from src.Board import Board_State
-from Constants import *
-
+from .Board import Board_State
+from .Constants import *
 # helper functions
 def is_white_piece(piece):
     
@@ -427,14 +426,14 @@ def promotion(colour:str,Board: Board_State):
     return moves 
 
 
-def king_attacked(self,colour,Board: Board_State):
+def king_attacked(colour,Board: Board_State):
     if colour == WHITE:
         for x_pos in range(0,8):
             for y_pos in range(0,8):
                 if Board.get_piece((x_pos,y_pos)) == W_KING:
-                    return square_attacked(x_pos,y_pos)
+                    return square_attacked((x_pos,y_pos),WHITE,Board)
     elif colour == BLACK:
         for x_pos in range(0,8):
             for y_pos in range(0,8):
                 if Board.get_piece((x_pos,y_pos)) == B_KING:
-                    return square_attacked(x_pos,y_pos)
+                    return square_attacked((x_pos,y_pos),BLACK,Board)
