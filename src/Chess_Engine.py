@@ -3,6 +3,7 @@ from .Board import Board_State
 from .Constants import *
 
 class Chess_Engine():
+    
     def __init__(self):
     
         self.white_piece_moves = {W_PAWN:pawn_moves,W_ROOK:rook_moves,W_KNIGHT:Knight_moves,

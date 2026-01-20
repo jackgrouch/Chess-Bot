@@ -2,7 +2,6 @@ from .Board import Board_State
 from .Constants import *
 # helper functions
 def is_white_piece(piece):
-    
     if piece.isupper():
         return True
     else:
