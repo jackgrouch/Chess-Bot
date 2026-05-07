@@ -136,8 +136,6 @@ class Board_State():
             # en passant exposed
             if piece == B_PAWN and move_to[1] == 3 and move_from[1] == 1:
                 self.en_passant_black = move_to
-            else:
-                self.en_passant_black = None
             # moved a rook
             if piece == B_ROOK:
                 # left rook has been moved now or in the past
@@ -287,5 +285,5 @@ class Board_State():
         # unmake the move that was made
         for square,piece in put_at:
             self.put_piece(square,piece)
-        
+    
     
