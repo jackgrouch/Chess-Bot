@@ -296,7 +296,7 @@ def castle_queen_side(colour:str,board: Board_State):
     """return True if we can castle queen side """
     if colour == WHITE:
         # you cant be in check you can not have moved your king you can not have moved your left rook
-        if board.white_checked or board.white_king_moved or board.left_white_rook_moved:
+        if board.white_king_moved or board.left_white_rook_moved or king_attacked(WHITE,board):
             return False
         
         squares = [(2,7),(3,7)]
@@ -312,7 +312,7 @@ def castle_queen_side(colour:str,board: Board_State):
         return True
     else:
         # you cant be in check you can not have moved your king you can not have moved your left rook
-        if board.black_checked or board.black_king_moved or board.left_black_rook_moved:
+        if board.black_king_moved or board.left_black_rook_moved or king_attacked(BLACK,board):
             return False
         squares = squares = [(2,0),(3,0)]
         for square in squares:
@@ -330,7 +330,7 @@ def castle_king_side(colour:str,board: Board_State):
     """return True if we can castle queen side """
     if colour == WHITE:
         # you cant be in check you can not have moved your king you can not have moved your left rook
-        if board.white_checked or board.white_king_moved or board.right_white_rook_moved:
+        if board.white_king_moved or board.right_white_rook_moved or king_attacked(WHITE,board):
             return False
         squares = [(5,7),(6,7)]
         for square in squares:
@@ -340,7 +340,7 @@ def castle_king_side(colour:str,board: Board_State):
         return True
     else:
         # you cant be in check you can not have moved your king you can not have moved your left rook
-        if board.black_checked or board.black_king_moved or board.right_black_rook_moved:
+        if board.black_king_moved or board.right_black_rook_moved or king_attacked(BLACK,board):
             return False
         squares = [(5,0),(6,0)]
         for square in squares:

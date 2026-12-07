@@ -1,0 +1,13 @@
+# Install everything with:  python -m pip install -r requirements.txt
+# The chess engine itself (Board, gen_moves, Chess_Engine, min_max) needs none of these.
+
+# Reading chess games and turning them into training data (src/get_chess_data.py)
+numpy==2.5.5
+chess==2.0.0
+
+# The neural network that scores positions (src/eval.py, still to be rewritten)
+torch==2.15.0
+scikit-learn==1.9.1
+
+# Running the tests (tests/)
+pytest==9.2.0

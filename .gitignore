@@ -1,0 +1,10 @@
+# Virtual environment (recreate it from requirements.txt)
+.venv/
+
+# Files Python generates by itself
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Chess game data (these files get huge)
+*.pgn

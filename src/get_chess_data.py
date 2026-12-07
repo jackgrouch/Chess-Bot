@@ -1,7 +1,6 @@
-import torch
 import numpy as np
 import chess.pgn
-from src.Constants import *
+from .Constants import *
 
 def transform(board:chess.Board):
     for i,square in enumerate(chess.SQUARES): 

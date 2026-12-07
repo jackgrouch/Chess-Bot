@@ -1,6 +1,6 @@
-from src.Board import Board_State
-from src.Chess_Engine import Chess_Engine
-from src.Constants import *
+from .Board import Board_State
+from .Chess_Engine import Chess_Engine
+from .Constants import *
 # max node tightens the lower bound beta if beta becomes greater than alpha stop prune
 # min node tigtens the upper bound alpha if alpha becomes less then the lower bound stop and prune
 
